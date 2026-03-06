@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voos</title>
+    <link rel="stylesheet" href="Voo.css">
+</head>
+<body>
+
+    <h3>Voos</h3>
+    <div id="cardsVoo"></div>
+
+<form id="FormularioVoo">
+
+            <div class="containerVoo">
+
+                <h2>Formulário</h2>
+
+                <label for="codigo">Codigo:</label>
+                <input type="text" id="codigoVoo" placeholder="Codigo">
+
+                <label for="origem">Origem:</label>
+                <input type="text" id="origem" placeholder="Origem">
+
+                <label for="destino">Destino:</label>
+                <input type="text" id="destino" placeholder="Destino">
+
+                <label for="dataPartida">DataPartida:</label>
+                <input type="date" id="dataPartida" placeholder="DataPartida">
+
+                <label for="aviaoId">AviaoId:</label>
+                <input type="number" id="aviaoId" placeholder="AviaoId">
+
+                <label for="custoCombustivel">CustoCombustivel:</label>
+                <input type="number" id="custoCombustivel" placeholder="CustoCombustivel">
+
+                <label for="lucroMinimoEsperado">lucroMinimoEsperado:</label>
+                <input type="number" id="lucroMinimoEsperado" placeholder="lucroMinimoEsperado">
+
+                <select name="Aviao" id="Aviao" required>
+                    
+                </select>
+
+
+                <button type="submit">Enviar</button>
+
+            </div>
+        </form>
+
+     
+
+
+
+    <script src="./VooScript.js"></script>
+</body>
+</html>
