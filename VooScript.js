@@ -70,29 +70,8 @@ async function cadastrarVoo(event) {
             })
         });
 //////////////////////////////////////////////////////////////////////////////////////
-        async function carregarAvioes(){
-            try{
-                const resposta = await fetch(apiURLV);
-                if (!resposta.ok) throw new Error ("Falha ao carregar Aviões");
-
-                const dados = await resposta.json();
-
-                console.log("Aviões encontrados:", dados);
-
-                const selectAviao = document.getElementById("Aviao");
-                selectAviao.innerHTML = "<option value = '' >Selecione um Aviao </option>";
-                dados.forEach((dado) => {
-                    const option = document.createElement("option");
-                    option.value = dado.id;
-                    option.textContent = dado.modelo;
-                    selectAviao.appendChild(option);
-            });
+        
     
-            } catch (error){
-                console.error("Erro ao listar os Aviões:", error);
-            }
-        }
-    listarAviaoSelect()
 
 ///////////////////////////////////////////////////////////////////////////////////////////
         console.log("Resposta da API:", resposta);
@@ -110,9 +89,32 @@ async function cadastrarVoo(event) {
     }
 
 }
+async function carregarAvioes(){
+            try{
+                const resposta = await fetch(apiURL);
+                if (!resposta.ok) throw new Error ("Falha ao carregar Aviões");
+
+                const dados = await resposta.json();
+
+                console.log("Aviões encontrados:", dados);
+
+                const selectAviao = document.getElementById("Aviao");
+                //selectAviao.innerHTML = "<option value = '' >Selecione um Aviao </option>";
+                dados.forEach((dado) => {
+                    const option = document.createElement("option");
+                    option.value = dado.id;
+                    option.textContent = dado.modelo;
+                    selectAviao.appendChild(option);
+            });
+    
+            } catch (error){
+                console.error("Erro ao listar os Aviões:", error);
+            }
+        }   
 formCadastroV.addEventListener("submit", cadastrarVoo);
 carregarAvioes();
-
+listarAviaoSelect()
+carregarAvioes()
 
 
 
